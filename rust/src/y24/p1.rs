@@ -1,4 +1,4 @@
-use crate::y24::fetch_and_parse_y24_file;
+use crate::y24::fetch_and_parse_y24_file_regex;
 use regex::Regex;
 use std::collections::HashMap;
 
@@ -28,7 +28,7 @@ pub fn problem_1_2() -> u32 {
 
 fn fetch_and_parse_p1_lines() -> Vec<(u32, u32)> {
     let re = Regex::new(r"(\d+)\s+(\d+)").unwrap();
-    fetch_and_parse_y24_file::<(u32, u32), 2>(1, re, |[n1, n2]| {
+    fetch_and_parse_y24_file_regex::<(u32, u32), 2>(1, re, |[n1, n2]| {
         (n1.parse().unwrap(), n2.parse().unwrap())
     })
 }

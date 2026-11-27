@@ -34,19 +34,23 @@ fn read_input(year: u16, problem: u8) -> String {
     }
 }
 
-pub fn fetch_and_parse_file<T, const N: usize>(
+pub fn fetch_and_parse_file_regex<T, const N: usize>(
     year: u16,
     problem: u8,
     re: Regex,
     transform_line: fn([&str; N]) -> T,
 ) -> Vec<T> {
+    fetch_and_parse_file(year, problem, |line| {
+        let (_, res): (&_, [&_; N]) = re.captures(line).unwrap().extract();
+        transform_line(res)
+    })
+}
+
+pub fn fetch_and_parse_file<T, F>(year: u16, problem: u8, transform_line: F) -> Vec<T>
+where
+    F: Fn(&str) -> T,
+{
     let file = read_input(year, problem);
-    let lines: Vec<T> = file
-        .lines()
-        .map(|line| {
-            let (_, res): (&_, [&_; N]) = re.captures(line).unwrap().extract();
-            transform_line(res)
-        })
-        .collect();
+    let lines: Vec<T> = file.lines().map(|line| transform_line(line)).collect();
     lines
 }
