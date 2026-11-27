@@ -46,9 +46,9 @@ pub fn fetch_and_parse_file_regex<T, const N: usize>(
     })
 }
 
-pub fn fetch_and_parse_file<T, F>(year: u16, problem: u8, transform_line: F) -> Vec<T>
+pub fn fetch_and_parse_file<T, F>(year: u16, problem: u8, mut transform_line: F) -> Vec<T>
 where
-    F: Fn(&str) -> T,
+    F: FnMut(&str) -> T,
 {
     let file = read_input(year, problem);
     let lines: Vec<T> = file.lines().map(|line| transform_line(line)).collect();
