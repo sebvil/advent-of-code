@@ -1,9 +1,22 @@
 pub mod utils;
 pub mod y24;
 
-use crate::y24::p1::{problem_1_1, problem_1_2};
+use clap::Parser;
+use crate::y24::do_2024_problem;
 
 fn main() {
-    let res = problem_1_2();
-    println!("{res}")
+    let args = Cli::parse();
+    let res = match args {
+        Cli { year: 2024, problem, part } => do_2024_problem(problem, part),
+        Cli { year: 24, problem, part } => do_2024_problem(problem, part),
+        _ => unimplemented!()
+    };
+    println!("{}", res);
+}
+
+#[derive(Parser)]
+struct Cli {
+    year: u16,
+    problem: u8,
+    part: u8,
 }
